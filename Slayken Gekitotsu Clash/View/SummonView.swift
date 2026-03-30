@@ -12,15 +12,15 @@ struct SummonView: View {
         let size: CGSize
 
         var horizontalPadding: CGFloat {
-            size.width < 390 ? 14 : 18
+            size.width < 390 ? 12 : 16
         }
 
         var heroHeight: CGFloat {
-            size.height < 780 ? 214 : 242
+            size.height < 780 ? 160 : 182
         }
 
         var cardCornerRadius: CGFloat {
-            size.height < 780 ? 24 : 28
+            size.height < 780 ? 20 : 24
         }
 
         var actionColumns: [GridItem] {
@@ -35,6 +35,17 @@ struct SummonView: View {
         let item: SummonResultView.Item
         let isFeatured: Bool
         let accentHex: String
+    }
+
+    private struct FeaturedRewardCard: Identifiable {
+        let id: String
+        let title: String
+        let subtitle: String
+        let badge: String
+        let preview: String
+        let accentHex: String
+
+        var accentColor: Color { Color(hex: accentHex) }
     }
 
     @EnvironmentObject private var gameState: GameState
@@ -81,6 +92,15 @@ struct SummonView: View {
         return seasonCatalog.currentSeason
     }
 
+    private func featuredRewards(for category: SummonCategory) -> [FeaturedRewardCard] {
+        let rewards = category.dropTable
+            .filter(\.isFeatured)
+            .compactMap(resolveFeaturedReward)
+
+        return rewards.isEmpty
+            ? category.dropTable.prefix(2).compactMap(resolveFeaturedReward) : rewards
+    }
+
     var body: some View {
         GeometryReader { geometry in
             let metrics = Metrics(size: geometry.size)
@@ -97,7 +117,6 @@ struct SummonView: View {
 
                 ScrollView(showsIndicators: false) {
                     LazyVStack(spacing: 16) {
-                        VersusHeaderView()
                         categoryTabs
                         shortcutTabs
 
@@ -238,7 +257,6 @@ struct SummonView: View {
                                 )
                         )
                     }
-                    .buttonStyle(.plain)
                     .contentShape(RoundedRectangle(cornerRadius: 18))
                 }
             }
@@ -246,7 +264,7 @@ struct SummonView: View {
     }
 
     private func heroCard(_ category: SummonCategory, metrics: Metrics) -> some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 10) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack {
                     heroChip(category.badge, color: category.accentColor)
@@ -255,20 +273,23 @@ struct SummonView: View {
                 }
 
                 Text(category.title)
-                    .font(.system(size: 28, weight: .black, design: .rounded))
+                    .font(.system(size: 22, weight: .black, design: .rounded))
                     .foregroundStyle(.white)
+                    .lineLimit(1)
 
                 Text(category.description)
-                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
                     .foregroundStyle(.white.opacity(0.76))
+                    .lineLimit(3)
 
                 if let feedbackMessage {
                     Text(feedbackMessage)
-                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .font(.system(size: 10, weight: .black, design: .rounded))
                         .foregroundStyle(category.accentColor)
+                        .lineLimit(2)
                 }
 
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     statChip(
                         icon: "icon_crystal",
                         title: "CRYSTALS",
@@ -293,18 +314,17 @@ struct SummonView: View {
             ZStack {
                 Circle()
                     .fill(category.accentColor.opacity(0.16))
-                    .frame(width: 138, height: 138)
-                    .blur(radius: 16)
+                    .frame(width: 94, height: 94)
+                    .blur(radius: 12)
 
                 Image(category.heroPreview)
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 118, height: 118)
+                    .frame(width: 78, height: 78)
             }
-            .frame(width: 140)
+            .frame(width: 88)
         }
-        .padding(18)
-        .frame(maxWidth: .infinity, minHeight: metrics.heroHeight)
+        .padding(14)
         .background(sectionBackground(metrics: metrics, accent: category.accentColor))
     }
 
@@ -314,27 +334,27 @@ struct SummonView: View {
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("STEP UP")
-                .font(.system(size: 10, weight: .black, design: .rounded))
+                .font(.system(size: 9, weight: .black, design: .rounded))
                 .tracking(1.5)
                 .foregroundStyle(.black)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 6)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
                 .background(Capsule().fill(banner.accentColor))
 
             Text(banner.title)
-                .font(.system(size: 20, weight: .black, design: .rounded))
+                .font(.system(size: 17, weight: .black, design: .rounded))
                 .foregroundStyle(.white)
 
             Text(banner.subtitle)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.84))
 
             Text(banner.detail)
-                .font(.system(size: 11, weight: .semibold, design: .rounded))
+                .font(.system(size: 10, weight: .semibold, design: .rounded))
                 .foregroundStyle(.white.opacity(0.62))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
+        .padding(14)
         .background(sectionBackground(metrics: metrics, accent: banner.accentColor))
     }
 
@@ -342,12 +362,12 @@ struct SummonView: View {
         _ category: SummonCategory,
         metrics: Metrics
     ) -> some View {
-        LazyVGrid(columns: metrics.actionColumns, spacing: 12) {
+        LazyVGrid(columns: metrics.actionColumns, spacing: 10) {
             ForEach(category.actions) { action in
                 Button {
                     performSummon(action, in: category)
                 } label: {
-                    VStack(spacing: 12) {
+                    VStack(spacing: 10) {
                         ZStack {
                             Circle()
                                 .fill(
@@ -366,34 +386,36 @@ struct SummonView: View {
                                         endRadius: 44
                                     )
                                 )
-                                .frame(width: 82, height: 82)
+                                .frame(width: 68, height: 68)
 
                             if isPerformingSummon {
                                 ProgressView()
                                     .tint(.black)
                             } else {
                                 Image(systemName: action.systemName)
-                                    .font(.system(size: 24, weight: .black))
+                                    .font(.system(size: 20, weight: .black))
                                     .foregroundStyle(.black.opacity(0.82))
                             }
                         }
 
                         Text(action.title)
-                            .font(.system(size: 14, weight: .black, design: .rounded))
+                            .font(.system(size: 12, weight: .black, design: .rounded))
                             .foregroundStyle(.white)
+                            .lineLimit(2)
+                            .multilineTextAlignment(.center)
 
                         Text(action.subtitle)
-                            .font(.system(size: 10, weight: .bold, design: .rounded))
+                            .font(.system(size: 9, weight: .bold, design: .rounded))
                             .tracking(1.2)
                             .foregroundStyle(action.accentColor)
                     }
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
+                    .padding(.vertical, 12)
                     .background(
-                        RoundedRectangle(cornerRadius: 24, style: .continuous)
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
                             .fill(Color.black.opacity(0.42))
                             .overlay(
-                                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                                RoundedRectangle(cornerRadius: 20, style: .continuous)
                                     .stroke(
                                         action.accentColor.opacity(0.28),
                                         lineWidth: 1
@@ -403,7 +425,7 @@ struct SummonView: View {
                     .opacity(canPerform(action) ? 1 : 0.46)
                 }
                 .buttonStyle(.plain)
-                .contentShape(RoundedRectangle(cornerRadius: 24))
+                .contentShape(RoundedRectangle(cornerRadius: 20))
                 .disabled(!canPerform(action))
             }
         }
@@ -413,16 +435,18 @@ struct SummonView: View {
         _ category: SummonCategory,
         metrics: Metrics
     ) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
+        let rewards = featuredRewards(for: category)
+
+        return VStack(alignment: .leading, spacing: 10) {
             sectionLabel("FEATURED DROPS")
 
             ScrollView(.horizontal, showsIndicators: false) {
-                LazyHStack(spacing: 12) {
-                    ForEach(category.featuredDrops) { drop in
-                        VStack(alignment: .leading, spacing: 8) {
+                LazyHStack(spacing: 10) {
+                    ForEach(rewards) { drop in
+                        VStack(alignment: .leading, spacing: 6) {
                             HStack {
                                 Text(drop.badge)
-                                    .font(.system(size: 9, weight: .black, design: .rounded))
+                                    .font(.system(size: 8, weight: .black, design: .rounded))
                                     .tracking(1.2)
                                     .foregroundStyle(.black)
                                     .padding(.horizontal, 8)
@@ -434,19 +458,21 @@ struct SummonView: View {
                             Image(drop.preview)
                                 .resizable()
                                 .scaledToFit()
-                                .frame(height: 54)
+                                .frame(height: 42)
                                 .frame(maxWidth: .infinity)
 
                             Text(drop.title)
-                                .font(.system(size: 12, weight: .black, design: .rounded))
+                                .font(.system(size: 11, weight: .black, design: .rounded))
                                 .foregroundStyle(.white)
+                                .lineLimit(2)
 
                             Text(drop.subtitle)
-                                .font(.system(size: 10, weight: .bold, design: .rounded))
+                                .font(.system(size: 9, weight: .bold, design: .rounded))
                                 .foregroundStyle(.white.opacity(0.62))
+                                .lineLimit(2)
                         }
-                        .frame(width: 152)
-                        .padding(14)
+                        .frame(width: 132)
+                        .padding(12)
                         .background(sectionBackground(metrics: metrics, accent: drop.accentColor))
                     }
                 }
@@ -482,7 +508,7 @@ struct SummonView: View {
                 )
             }
         }
-        .padding(18)
+        .padding()
         .background(sectionBackground(metrics: metrics, accent: selectedCategory?.accentColor ?? .white))
     }
 
@@ -608,7 +634,8 @@ struct SummonView: View {
 
     private func awardSkin(entry: SummonDropEntry, wallet: PlayerWallet) -> AwardResult {
         let pool = shopData.categories.flatMap(\.items).filter { $0.type == .skin }
-        guard let skinItem = pool.randomElement() else {
+        let preferredItem = pool.first(where: { $0.skinId == entry.rewardId })
+        guard let skinItem = preferredItem ?? pool.randomElement() else {
             wallet.shards += 60
             return rewardItem(
                 title: "+60 SHARDS",
@@ -648,7 +675,8 @@ struct SummonView: View {
         let pool =
             (battleCardCatalog.characters.flatMap(\.cards) + battleCardCatalog.defaults)
             .filter { $0.isTransformVariant != true }
-        guard let template = pool.randomElement() else {
+        let preferredTemplate = entry.rewardId.flatMap { battleCardTemplateMap[$0] }
+        guard let template = preferredTemplate ?? pool.randomElement() else {
             wallet.shards += 40
             return rewardItem(
                 title: "+40 SHARDS",
@@ -685,7 +713,8 @@ struct SummonView: View {
         wallet: PlayerWallet
     ) -> AwardResult {
         let pool = backgroundCatalog.themes
-        guard let theme = pool.randomElement() else {
+        let preferredTheme = pool.first(where: { $0.id == entry.rewardId })
+        guard let theme = preferredTheme ?? pool.randomElement() else {
             wallet.shards += 50
             return rewardItem(
                 title: "+50 SHARDS",
@@ -722,7 +751,8 @@ struct SummonView: View {
         wallet: PlayerWallet
     ) -> AwardResult {
         let pool = gameState.characterDisplays
-        guard let display = pool.randomElement() else {
+        let preferredDisplay = pool.first(where: { $0.key == entry.rewardId })
+        guard let display = preferredDisplay ?? pool.randomElement() else {
             wallet.shards += 44
             return rewardItem(
                 title: "+44 SHARDS",
@@ -773,6 +803,80 @@ struct SummonView: View {
         )
     }
 
+    private func resolveFeaturedReward(_ entry: SummonDropEntry) -> FeaturedRewardCard? {
+        switch entry.kind {
+        case .coins:
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: "COIN CACHE",
+                subtitle: "Economy payout",
+                badge: "COINS",
+                preview: "icon_coin",
+                accentHex: "#F6C745"
+            )
+        case .crystals:
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: "CRYSTAL BURST",
+                subtitle: "Premium cashback",
+                badge: "CRYSTALS",
+                preview: "icon_crystal",
+                accentHex: "#20D7FF"
+            )
+        case .shards:
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: "SHARD CACHE",
+                subtitle: "Upgrade fuel",
+                badge: "SHARDS",
+                preview: "icon_shard",
+                accentHex: "#FF8E2B"
+            )
+        case .skin:
+            let item = shopData.categories
+                .flatMap(\.items)
+                .first(where: { $0.skinId == entry.rewardId })
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: item?.name.uppercased() ?? "FEATURED SKIN",
+                subtitle: "Skin unlock",
+                badge: "SKIN",
+                preview: item?.preview ?? "icon_crystal",
+                accentHex: "#FF4FB7"
+            )
+        case .battleCard:
+            let template = entry.rewardId.flatMap { battleCardTemplateMap[$0] }
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: template?.title.uppercased() ?? "BATTLE CARD",
+                subtitle: template?.subtitle.uppercased() ?? "Deck upgrade",
+                badge: template?.rarity.displayTitle ?? "CARD",
+                preview: template?.artworkName ?? "icon_crystal",
+                accentHex: "#20D7FF"
+            )
+        case .backgroundTheme:
+            let theme = backgroundCatalog.themes.first(where: { $0.id == entry.rewardId })
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: theme?.name.uppercased() ?? "THEME UNLOCK",
+                subtitle: theme?.subtitle ?? "Cosmetic reward",
+                badge: theme?.rarity.title ?? "THEME",
+                preview: theme?.imageAssetName ?? "icon_crystal",
+                accentHex: theme?.accentHex ?? "#C56CFF"
+            )
+        case .characterIcon:
+            let display = gameState.characterDisplays.first(where: { $0.key == entry.rewardId })
+            return FeaturedRewardCard(
+                id: entry.id,
+                title: display?.name.uppercased() ?? "CHARACTER ICON",
+                subtitle: "Roster unlock",
+                badge: "ICON",
+                preview: display?.previewImage(using: wallet) ?? "icon_crystal",
+                accentHex: "#20D7FF"
+            )
+        }
+    }
+
     private func randomAmount(for entry: SummonDropEntry, fallback: Int) -> Int {
         let minAmount = entry.minAmount ?? fallback
         let maxAmount = entry.maxAmount ?? minAmount
@@ -798,50 +902,50 @@ struct SummonView: View {
 
     private func heroChip(_ title: String, color: Color) -> some View {
         Text(title)
-            .font(.system(size: 11, weight: .black, design: .rounded))
+            .font(.system(size: 9, weight: .black, design: .rounded))
             .tracking(1.4)
             .foregroundStyle(.black)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
             .background(Capsule().fill(color))
     }
 
     private func sectionLabel(_ title: String) -> some View {
         Text(title)
-            .font(.system(size: 13, weight: .black, design: .rounded))
-            .tracking(2)
+            .font(.system(size: 11, weight: .black, design: .rounded))
+            .tracking(1.6)
             .foregroundStyle(.white)
     }
 
     private func statChip(icon: String, title: String, value: Int, color: Color)
         -> some View
     {
-        HStack(spacing: 8) {
+        HStack(spacing: 6) {
             Image(icon)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 16, height: 16)
+                .frame(width: 13, height: 13)
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
-                    .font(.system(size: 8, weight: .black, design: .rounded))
-                    .tracking(1.2)
+                    .font(.system(size: 7, weight: .black, design: .rounded))
+                    .tracking(1)
                     .foregroundStyle(.white.opacity(0.56))
 
                 Text("\(value)")
-                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .font(.system(size: 12, weight: .black, design: .rounded))
                     .monospacedDigit()
                     .foregroundStyle(.white)
             }
         }
-        .padding(.horizontal, 12)
-        .padding(.vertical, 10)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
                 .fill(Color.black.opacity(0.34))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .stroke(color.opacity(0.24), lineWidth: 1)
                 )
         )

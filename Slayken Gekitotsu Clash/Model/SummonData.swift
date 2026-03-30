@@ -34,7 +34,6 @@ struct SummonCategory: Codable, Identifiable {
     let accentHex: String
     let pityThreshold: Int?
     let actions: [SummonBannerAction]
-    let featuredDrops: [SummonFeaturedDrop]
     let rateRows: [SummonRateRow]
     let stepUpBanner: SummonStepUpBanner?
     let dropTable: [SummonDropEntry]
@@ -50,17 +49,6 @@ struct SummonBannerAction: Codable, Identifiable {
     let accentHex: String
     let cost: Int
     let pulls: Int
-
-    var accentColor: Color { Color(hex: accentHex) }
-}
-
-struct SummonFeaturedDrop: Codable, Identifiable {
-    let id: String
-    let title: String
-    let subtitle: String
-    let badge: String
-    let preview: String
-    let accentHex: String
 
     var accentColor: Color { Color(hex: accentHex) }
 }

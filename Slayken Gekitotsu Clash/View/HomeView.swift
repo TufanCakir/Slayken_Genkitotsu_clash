@@ -89,7 +89,7 @@ struct HomeView: View {
     @EnvironmentObject var gameState: GameState
 
     @State private var idlePulse = false
-    @State private var selectedMenuIndex = 5
+    @State private var selectedMenuIndex = 0
 
     private let items: [HomeMenuItem] = [
         .story,

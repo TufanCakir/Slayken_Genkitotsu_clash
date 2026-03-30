@@ -8,6 +8,26 @@
 import SwiftUI
 
 struct SeassonView: View {
+    private struct Metrics {
+        let size: CGSize
+
+        var horizontalPadding: CGFloat {
+            size.width < 390 ? 12 : 16
+        }
+
+        var sectionSpacing: CGFloat {
+            size.height < 780 ? 14 : 18
+        }
+
+        var heroPadding: CGFloat {
+            size.height < 780 ? 16 : 20
+        }
+
+        var tierIconSize: CGFloat {
+            size.height < 780 ? 46 : 52
+        }
+    }
+
     @EnvironmentObject private var gameState: GameState
 
     @State private var feedbackMessage: String?
@@ -33,42 +53,45 @@ struct SeassonView: View {
     }
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
-            backgroundLayer
+        GeometryReader { geometry in
+            let metrics = Metrics(size: geometry.size)
 
-            GameBackButton {
-                gameState.goBack()
-            }
-            .padding(.leading, 16)
-            .padding(.top, 12)
-            .zIndex(10)
+            ZStack(alignment: .topLeading) {
+                backgroundLayer
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 18) {
-                    VersusHeaderView()
-                    heroCard
-                    passTrack
+                GameBackButton {
+                    gameState.goBack()
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 56)
-                .padding(.bottom, 28)
-            }
+                .padding(.leading, 16)
+                .padding(.top, 12)
+                .zIndex(10)
 
-            if let rewardShowcase {
-                RewardShowcaseOverlay(
-                    heading: "THEME UNLOCKED",
-                    payload: rewardShowcase
-                ) {
-                    self.rewardShowcase = nil
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: metrics.sectionSpacing) {
+                        heroCard(metrics: metrics)
+                        passTrack(metrics: metrics)
+                    }
+                    .padding(.horizontal, metrics.horizontalPadding)
+                    .padding(.top, 56)
+                    .padding(.bottom, 28)
                 }
-            }
 
-            if !rewardToastEntries.isEmpty {
-                RewardToastOverlay(
-                    heading: "REWARDS CLAIMED",
-                    entries: rewardToastEntries
-                ) {
-                    rewardToastEntries = []
+                if let rewardShowcase {
+                    RewardShowcaseOverlay(
+                        heading: "THEME UNLOCKED",
+                        payload: rewardShowcase
+                    ) {
+                        self.rewardShowcase = nil
+                    }
+                }
+
+                if !rewardToastEntries.isEmpty {
+                    RewardToastOverlay(
+                        heading: "REWARDS CLAIMED",
+                        entries: rewardToastEntries
+                    ) {
+                        rewardToastEntries = []
+                    }
                 }
             }
         }
@@ -87,8 +110,8 @@ struct SeassonView: View {
         .ignoresSafeArea()
     }
 
-    private var heroCard: some View {
-        VStack(alignment: .leading, spacing: 12) {
+    private func heroCard(metrics: Metrics) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
             HStack {
                 tag("SEASON", color: .green)
                 Spacer()
@@ -96,22 +119,23 @@ struct SeassonView: View {
             }
 
             Text("BATTLE PASS")
-                .font(.system(size: 30, weight: .black, design: .rounded))
-                .tracking(1.5)
+                .font(.system(size: 24, weight: .black, design: .rounded))
+                .tracking(1.2)
                 .foregroundStyle(.white)
 
             Text(
                 feedbackMessage ?? currentSeason?.subtitle
                     ?? "Earn season XP through fights and summons to claim season rewards."
             )
-            .font(.system(size: 13, weight: .medium, design: .rounded))
+            .font(.system(size: 11, weight: .medium, design: .rounded))
             .foregroundStyle(.white.opacity(0.72))
+            .lineLimit(3)
 
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
                     Text("PASS XP")
                         .font(
-                            .system(size: 10, weight: .black, design: .rounded)
+                            .system(size: 9, weight: .black, design: .rounded)
                         )
                         .tracking(1.3)
                         .foregroundStyle(.white.opacity(0.6))
@@ -120,7 +144,7 @@ struct SeassonView: View {
 
                     Text("\(wallet?.seasonPassXP ?? 0) XP")
                         .font(
-                            .system(size: 11, weight: .black, design: .rounded)
+                            .system(size: 10, weight: .black, design: .rounded)
                         )
                         .foregroundStyle(currentSeason?.accentColor ?? .green)
                 }
@@ -146,25 +170,25 @@ struct SeassonView: View {
                             )
                     }
                 }
-                .frame(height: 10)
+                .frame(height: 8)
             }
         }
-        .padding(22)
+        .padding(metrics.heroPadding)
         .background(backgroundCard(accent: .green))
     }
 
-    private var passTrack: some View {
-        VStack(alignment: .leading, spacing: 14) {
+    private func passTrack(metrics: Metrics) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
             Text("PASS REWARDS")
-                .font(.system(size: 13, weight: .black, design: .rounded))
-                .tracking(2)
+                .font(.system(size: 11, weight: .black, design: .rounded))
+                .tracking(1.8)
                 .foregroundStyle(currentSeason?.accentColor ?? .green)
 
             ForEach(currentSeason?.tiers ?? []) { tier in
-                tierCard(tier)
+                tierCard(tier, metrics: metrics)
             }
         }
-        .padding(18)
+        .padding(14)
         .background(backgroundCard(accent: .white))
     }
 
@@ -182,80 +206,84 @@ struct SeassonView: View {
         return CGFloat(remainder) / CGFloat(xpPerTier)
     }
 
-    private func tierCard(_ tier: SeasonPassTier) -> some View {
+    private func tierCard(_ tier: SeasonPassTier, metrics: Metrics) -> some View {
         let xpPerTier = max(1, currentSeason?.xpPerTier ?? 100)
         let isUnlocked = (wallet?.seasonPassXP ?? 0) >= tier.level * xpPerTier
         let claimID = tierClaimID(for: tier)
         let isClaimed =
             wallet?.claimedSeasonPassTierIDs.contains(claimID) == true
 
-        return HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(currentSeason?.accentColor ?? .green)
-                    .frame(width: 58, height: 58)
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .center, spacing: 10) {
+                ZStack {
+                    Circle()
+                        .fill(currentSeason?.accentColor ?? .green)
+                        .frame(width: metrics.tierIconSize, height: metrics.tierIconSize)
 
-                if rewardIcon(for: tier.reward).hasPrefix("icon_") {
-                    Image(rewardIcon(for: tier.reward))
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                } else {
-                    Image(systemName: rewardIcon(for: tier.reward))
-                        .font(.system(size: 22, weight: .black))
-                        .foregroundStyle(.black.opacity(0.8))
+                    if rewardIcon(for: tier.reward).hasPrefix("icon_") {
+                        Image(rewardIcon(for: tier.reward))
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 20, height: 20)
+                    } else {
+                        Image(systemName: rewardIcon(for: tier.reward))
+                            .font(.system(size: 18, weight: .black))
+                            .foregroundStyle(.black.opacity(0.8))
+                    }
                 }
-            }
 
-            VStack(alignment: .leading, spacing: 4) {
-                Text("TIER \(tier.level)")
-                    .font(.system(size: 10, weight: .black, design: .rounded))
-                    .tracking(1.2)
-                    .foregroundStyle(currentSeason?.accentColor ?? .green)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("TIER \(tier.level)")
+                        .font(.system(size: 8, weight: .black, design: .rounded))
+                        .tracking(1.2)
+                        .foregroundStyle(currentSeason?.accentColor ?? .green)
 
-                Text(tier.title.uppercased())
-                    .font(.system(size: 14, weight: .black, design: .rounded))
-                    .tracking(1.2)
-                    .foregroundStyle(.white)
+                    Text(tier.title.uppercased())
+                        .font(.system(size: 12, weight: .black, design: .rounded))
+                        .tracking(0.9)
+                        .foregroundStyle(.white)
+                        .lineLimit(1)
 
-                Text(tier.rewardText.uppercased())
-                    .font(.system(size: 10, weight: .black, design: .rounded))
-                    .tracking(1.1)
-                    .foregroundStyle(.white.opacity(0.68))
-            }
+                    Text(tier.rewardText.uppercased())
+                        .font(.system(size: 9, weight: .black, design: .rounded))
+                        .tracking(1.1)
+                        .foregroundStyle(.white.opacity(0.68))
+                        .lineLimit(2)
+                    }
 
-            Spacer()
+                Spacer(minLength: 8)
 
-            Button {
-                claim(tier)
-            } label: {
-                Text(isClaimed ? "CLAIMED" : (isUnlocked ? "CLAIM" : "LOCKED"))
-                    .font(.system(size: 11, weight: .black, design: .rounded))
-                    .tracking(1.1)
-                    .foregroundStyle(.black)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(
-                        Capsule().fill(
-                            isUnlocked && !isClaimed
-                                ? (currentSeason?.accentColor ?? .green)
-                                : Color.gray.opacity(0.35)
+                Button {
+                    claim(tier)
+                } label: {
+                    Text(isClaimed ? "CLAIMED" : (isUnlocked ? "CLAIM" : "LOCKED"))
+                        .font(.system(size: 9, weight: .black, design: .rounded))
+                        .tracking(1)
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(
+                            Capsule().fill(
+                                isUnlocked && !isClaimed
+                                    ? (currentSeason?.accentColor ?? .green)
+                                    : Color.gray.opacity(0.35)
+                            )
                         )
-                    )
+                }
+                .disabled(!isUnlocked || isClaimed)
+                .buttonStyle(.plain)
             }
-            .disabled(!isUnlocked || isClaimed)
-            .buttonStyle(.plain)
 
             if let theme = rewardedTheme(for: tier.reward) {
                 rewardThemePreview(theme)
             }
         }
-        .padding(14)
+        .padding(12)
         .background(
-            RoundedRectangle(cornerRadius: 20)
+            RoundedRectangle(cornerRadius: 18)
                 .fill(Color.black.opacity(0.42))
                 .overlay(
-                    RoundedRectangle(cornerRadius: 20)
+                    RoundedRectangle(cornerRadius: 18)
                         .stroke(
                             (currentSeason?.accentColor ?? .green).opacity(0.2),
                             lineWidth: 1
@@ -352,73 +380,75 @@ struct SeassonView: View {
     }
 
     private func rewardThemePreview(_ theme: BackgroundTheme) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 10) {
             AppBackgroundView(
                 theme: theme,
-                cornerRadius: 18,
+                cornerRadius: 14,
                 shadowOpacity: 0.05
             )
-            .frame(width: 96, height: 72)
+            .frame(width: 72, height: 56)
             .overlay(
-                RoundedRectangle(cornerRadius: 18)
+                RoundedRectangle(cornerRadius: 14)
                     .stroke(
                         theme.rarity.chipColor.opacity(0.42),
-                        lineWidth: 1.2
+                        lineWidth: 1
                     )
             )
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("THEME UNLOCK")
-                    .font(.system(size: 10, weight: .black, design: .rounded))
-                    .tracking(1.3)
+                    .font(.system(size: 8, weight: .black, design: .rounded))
+                    .tracking(1.1)
                     .foregroundStyle(theme.rarity.chipColor)
 
                 Text(theme.name.uppercased())
-                    .font(.system(size: 13, weight: .black, design: .rounded))
-                    .tracking(1.1)
+                    .font(.system(size: 11, weight: .black, design: .rounded))
+                    .tracking(0.9)
                     .foregroundStyle(.white)
+                    .lineLimit(2)
 
                 Text("\(theme.rarity.title) • \(theme.unlockSource.title)")
-                    .font(.system(size: 10, weight: .black, design: .rounded))
-                    .tracking(1)
+                    .font(.system(size: 8, weight: .black, design: .rounded))
+                    .tracking(0.8)
                     .foregroundStyle(theme.accentColor)
+                    .lineLimit(2)
             }
-
-            Spacer()
         }
-        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
         .background(
-            RoundedRectangle(cornerRadius: 18)
+            RoundedRectangle(cornerRadius: 16)
                 .fill(
                     theme.rarity == .legendary
                         ? theme.rarity.chipColor.opacity(0.08)
                         : Color.white.opacity(0.03)
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 18)
+                    RoundedRectangle(cornerRadius: 16)
                         .stroke(
                             theme.rarity.chipColor.opacity(0.22),
                             lineWidth: 1
                         )
                 )
         )
+        .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
     private func tag(_ title: String, color: Color) -> some View {
         Text(title)
-            .font(.system(size: 11, weight: .black, design: .rounded))
-            .tracking(1.3)
+            .font(.system(size: 9, weight: .black, design: .rounded))
+            .tracking(1.1)
             .foregroundStyle(.black)
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
             .background(Capsule().fill(color))
     }
 
     private func backgroundCard(accent: Color) -> some View {
-        RoundedRectangle(cornerRadius: 28)
+        RoundedRectangle(cornerRadius: 22)
             .fill(Color.white.opacity(0.05))
             .overlay(
-                RoundedRectangle(cornerRadius: 28)
+                RoundedRectangle(cornerRadius: 22)
                     .stroke(accent.opacity(0.14), lineWidth: 1)
             )
     }
