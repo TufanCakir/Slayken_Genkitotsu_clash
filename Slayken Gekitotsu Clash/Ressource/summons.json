@@ -1,0 +1,286 @@
+{
+  "utilityTabs": [
+    {
+      "id": "gift",
+      "title": "GIFT",
+      "subtitle": "Claim packs",
+      "systemName": "gift.fill",
+      "accentHex": "#FF4FB7",
+      "target": "gift"
+    },
+    {
+      "id": "daily",
+      "title": "DAILY",
+      "subtitle": "Check-in",
+      "systemName": "calendar",
+      "accentHex": "#20D7FF",
+      "target": "daily"
+    },
+    {
+      "id": "season",
+      "title": "SEASON",
+      "subtitle": "Pass track",
+      "systemName": "shield.lefthalf.filled.badge.checkmark",
+      "accentHex": "#7CFF7A",
+      "target": "season"
+    }
+  ],
+  "categories": [
+    {
+      "id": "coin_gate",
+      "title": "COIN VAULT",
+      "subtitle": "Coin-only summon lane",
+      "badge": "COINS",
+      "description": "Farm coin bursts, cashback crystals and occasional bonus cards without digging through the full summon screen.",
+      "heroPreview": "icon_coin",
+      "accentHex": "#F6C745",
+      "pityThreshold": 12,
+      "actions": [
+        {
+          "id": "coin_single",
+          "title": "COIN PULL",
+          "subtitle": "80 CRYSTALS",
+          "systemName": "sparkles",
+          "accentHex": "#F6C745",
+          "cost": 80,
+          "pulls": 1
+        },
+        {
+          "id": "coin_multi",
+          "title": "COIN BURST x10",
+          "subtitle": "750 CRYSTALS",
+          "systemName": "aqi.medium",
+          "accentHex": "#FF9F1C",
+          "cost": 750,
+          "pulls": 10
+        }
+      ],
+      "featuredDrops": [
+        {
+          "id": "coin_drop_1",
+          "title": "MEGA COIN CACHE",
+          "subtitle": "Huge payout",
+          "badge": "RUSH",
+          "preview": "icon_coin",
+          "accentHex": "#F6C745"
+        },
+        {
+          "id": "coin_drop_2",
+          "title": "CRYSTAL CASHBACK",
+          "subtitle": "Reinvest the pull",
+          "badge": "BONUS",
+          "preview": "icon_crystal",
+          "accentHex": "#20D7FF"
+        }
+      ],
+      "rateRows": [
+        { "id": "coin_rate_1", "label": "COINS", "value": "68%", "colorHex": "#F6C745" },
+        { "id": "coin_rate_2", "label": "CRYSTALS", "value": "20%", "colorHex": "#20D7FF" },
+        { "id": "coin_rate_3", "label": "BATTLE CARD", "value": "12%", "colorHex": "#FF9F1C" }
+      ],
+      "stepUpBanner": {
+        "title": "STEP-UP COIN RUSH",
+        "subtitle": "Every tenth pull spikes the coin floor.",
+        "detail": "Great for shop farming and fast utility spending.",
+        "accentHex": "#F6C745"
+      },
+      "dropTable": [
+        { "id": "coin_big", "kind": "coins", "chance": 68, "rewardId": null, "minAmount": 260, "maxAmount": 720, "isFeatured": false },
+        { "id": "coin_cashback", "kind": "crystals", "chance": 20, "rewardId": null, "minAmount": 20, "maxAmount": 60, "isFeatured": false },
+        { "id": "coin_card", "kind": "battleCard", "chance": 12, "rewardId": null, "minAmount": null, "maxAmount": null, "isFeatured": true }
+      ]
+    },
+    {
+      "id": "shard_gate",
+      "title": "SHARD FORGE",
+      "subtitle": "Shard and card summon lane",
+      "badge": "SHARDS",
+      "description": "Focus on shard income with a secondary chance at battle cards and premium crystal refunds.",
+      "heroPreview": "icon_shard",
+      "accentHex": "#FF8E2B",
+      "pityThreshold": 10,
+      "actions": [
+        {
+          "id": "shard_single",
+          "title": "FORGE PULL",
+          "subtitle": "90 CRYSTALS",
+          "systemName": "sparkles",
+          "accentHex": "#FF8E2B",
+          "cost": 90,
+          "pulls": 1
+        },
+        {
+          "id": "shard_multi",
+          "title": "FORGE x10",
+          "subtitle": "850 CRYSTALS",
+          "systemName": "aqi.medium",
+          "accentHex": "#FFD166",
+          "cost": 850,
+          "pulls": 10
+        }
+      ],
+      "featuredDrops": [
+        {
+          "id": "shard_drop_1",
+          "title": "SHARD CACHE",
+          "subtitle": "Fast upgrade fuel",
+          "badge": "SR",
+          "preview": "icon_shard",
+          "accentHex": "#FF8E2B"
+        },
+        {
+          "id": "shard_drop_2",
+          "title": "CARD CORE",
+          "subtitle": "Random battle card",
+          "badge": "CARD",
+          "preview": "icon_crystal",
+          "accentHex": "#20D7FF"
+        }
+      ],
+      "rateRows": [
+        { "id": "shard_rate_1", "label": "SHARDS", "value": "58%", "colorHex": "#FF8E2B" },
+        { "id": "shard_rate_2", "label": "BATTLE CARD", "value": "22%", "colorHex": "#20D7FF" },
+        { "id": "shard_rate_3", "label": "CRYSTALS", "value": "20%", "colorHex": "#FFD166" }
+      ],
+      "stepUpBanner": {
+        "title": "STEP-UP SHARD FORGE",
+        "subtitle": "Pity flips into a guaranteed card hit.",
+        "detail": "Use this lane when you need upgrade fragments and deck growth together.",
+        "accentHex": "#FF8E2B"
+      },
+      "dropTable": [
+        { "id": "shard_main", "kind": "shards", "chance": 58, "rewardId": null, "minAmount": 24, "maxAmount": 64, "isFeatured": false },
+        { "id": "shard_card", "kind": "battleCard", "chance": 22, "rewardId": null, "minAmount": null, "maxAmount": null, "isFeatured": true },
+        { "id": "shard_cashback", "kind": "crystals", "chance": 20, "rewardId": null, "minAmount": 18, "maxAmount": 48, "isFeatured": false }
+      ]
+    },
+    {
+      "id": "sleeve_gate",
+      "title": "SLEEVE LAB",
+      "subtitle": "Card sleeve cosmetic lane",
+      "badge": "SLEEVES",
+      "description": "Pull cosmetic background themes that double as deck sleeve style rewards with duplicate protection.",
+      "heroPreview": "icon_crystal",
+      "accentHex": "#C56CFF",
+      "pityThreshold": 8,
+      "actions": [
+        {
+          "id": "sleeve_single",
+          "title": "SLEEVE PULL",
+          "subtitle": "120 CRYSTALS",
+          "systemName": "rectangle.inset.filled.and.person.filled",
+          "accentHex": "#C56CFF",
+          "cost": 120,
+          "pulls": 1
+        },
+        {
+          "id": "sleeve_multi",
+          "title": "SLEEVE x10",
+          "subtitle": "1100 CRYSTALS",
+          "systemName": "aqi.medium",
+          "accentHex": "#FF4FB7",
+          "cost": 1100,
+          "pulls": 10
+        }
+      ],
+      "featuredDrops": [
+        {
+          "id": "sleeve_drop_1",
+          "title": "THEME UNLOCK",
+          "subtitle": "New sleeve look",
+          "badge": "COSMETIC",
+          "preview": "icon_crystal",
+          "accentHex": "#C56CFF"
+        },
+        {
+          "id": "sleeve_drop_2",
+          "title": "SHARD REFUND",
+          "subtitle": "Duplicate protection",
+          "badge": "SAFE",
+          "preview": "icon_shard",
+          "accentHex": "#FF8E2B"
+        }
+      ],
+      "rateRows": [
+        { "id": "sleeve_rate_1", "label": "THEMES", "value": "34%", "colorHex": "#C56CFF" },
+        { "id": "sleeve_rate_2", "label": "SHARDS", "value": "46%", "colorHex": "#FF8E2B" },
+        { "id": "sleeve_rate_3", "label": "COINS", "value": "20%", "colorHex": "#F6C745" }
+      ],
+      "stepUpBanner": {
+        "title": "STEP-UP SLEEVE LAB",
+        "subtitle": "Guaranteed cosmetic by pity cycle.",
+        "detail": "Perfect for cosmetic drops without mixing in too many economy rewards.",
+        "accentHex": "#C56CFF"
+      },
+      "dropTable": [
+        { "id": "sleeve_theme", "kind": "backgroundTheme", "chance": 34, "rewardId": null, "minAmount": null, "maxAmount": null, "isFeatured": true },
+        { "id": "sleeve_shards", "kind": "shards", "chance": 46, "rewardId": null, "minAmount": 20, "maxAmount": 42, "isFeatured": false },
+        { "id": "sleeve_coins", "kind": "coins", "chance": 20, "rewardId": null, "minAmount": 160, "maxAmount": 360, "isFeatured": false }
+      ]
+    },
+    {
+      "id": "icon_gate",
+      "title": "ICON ARCHIVE",
+      "subtitle": "Character icon lane",
+      "badge": "ICONS",
+      "description": "Target roster icons and duplicate conversions while keeping the summon screen focused and clean.",
+      "heroPreview": "icon_crystal",
+      "accentHex": "#20D7FF",
+      "pityThreshold": 8,
+      "actions": [
+        {
+          "id": "icon_single",
+          "title": "ICON PULL",
+          "subtitle": "110 CRYSTALS",
+          "systemName": "person.crop.square",
+          "accentHex": "#20D7FF",
+          "cost": 110,
+          "pulls": 1
+        },
+        {
+          "id": "icon_multi",
+          "title": "ICON x10",
+          "subtitle": "1000 CRYSTALS",
+          "systemName": "aqi.medium",
+          "accentHex": "#7CFF7A",
+          "cost": 1000,
+          "pulls": 10
+        }
+      ],
+      "featuredDrops": [
+        {
+          "id": "icon_drop_1",
+          "title": "CHARACTER ICON",
+          "subtitle": "Roster expansion",
+          "badge": "ICON",
+          "preview": "icon_crystal",
+          "accentHex": "#20D7FF"
+        },
+        {
+          "id": "icon_drop_2",
+          "title": "DUPLICATE SHARDS",
+          "subtitle": "Safe fallback",
+          "badge": "REFUND",
+          "preview": "icon_shard",
+          "accentHex": "#FF8E2B"
+        }
+      ],
+      "rateRows": [
+        { "id": "icon_rate_1", "label": "CHARACTERS", "value": "30%", "colorHex": "#20D7FF" },
+        { "id": "icon_rate_2", "label": "SHARDS", "value": "45%", "colorHex": "#FF8E2B" },
+        { "id": "icon_rate_3", "label": "CRYSTALS", "value": "25%", "colorHex": "#7CFF7A" }
+      ],
+      "stepUpBanner": {
+        "title": "STEP-UP ICON ARCHIVE",
+        "subtitle": "Every pity cycle guarantees a character icon reward.",
+        "detail": "Use this lane when you want roster collection without clutter from the other summon pools.",
+        "accentHex": "#20D7FF"
+      },
+      "dropTable": [
+        { "id": "icon_character", "kind": "characterIcon", "chance": 30, "rewardId": null, "minAmount": null, "maxAmount": null, "isFeatured": true },
+        { "id": "icon_shards", "kind": "shards", "chance": 45, "rewardId": null, "minAmount": 18, "maxAmount": 44, "isFeatured": false },
+        { "id": "icon_crystals", "kind": "crystals", "chance": 25, "rewardId": null, "minAmount": 16, "maxAmount": 42, "isFeatured": false }
+      ]
+    }
+  ]
+}
