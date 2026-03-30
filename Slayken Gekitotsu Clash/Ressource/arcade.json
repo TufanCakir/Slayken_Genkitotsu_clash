@@ -1,0 +1,40 @@
+{
+    "stages": [
+        {
+            "id": "arcade_1",
+            "title": "Riven Trial",
+            "background": "dojo_night",
+            "music": "battle",
+            "enemy": "riven",
+            "waves": 1,
+            "timeLimit": 100
+        },
+        {
+            "id": "arcade_2",
+            "title": "Corrupted Riven Trial",
+            "background": "shiro_arena",
+            "music": "battle",
+            "enemy": "riven",
+            "waves": 1,
+            "timeLimit": 100
+        },
+        {
+            "id": "arcade_3",
+            "title": "reika Trial",
+            "background": "reika_arena",
+            "music": "battle",
+            "enemy": "riven",
+            "waves": 1,
+            "timeLimit": 100
+        },
+        {
+            "id": "arcade_4",
+            "title": "Rei Trial",
+            "background": "rei_arena",
+            "music": "battle",
+            "enemy": "riven",
+            "waves": 1,
+            "timeLimit": 100
+        }
+    ]
+}

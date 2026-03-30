@@ -1,0 +1,172 @@
+{
+    "chapters": [
+        {
+            "id": "chapter_1",
+            "title": "Das Turnier",
+            "background": "dojo_night",
+            "music": "battle",
+            "arena": "dojo_night",
+            "introDialog": {
+                "image": "background1",
+                "text":
+                    "Nach Jahren im Exil kehrst du in das Gebiet zurück, wo alles begann."
+            },
+            "sections": [
+                {
+                    "id": "1_1",
+                    "title": "Ein neuer Kämpfer",
+                    "enemy": "riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "dojo_night",
+
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+
+                    "introDialog": {
+                        "image": "dojo_night",
+                        "text":
+                            "Ein Junge namens Kenji will am Turnier teilnehmen."
+                    }
+                },
+                {
+                    "id": "1_2",
+                    "title": "Die Ausbildung",
+                    "enemy": "riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "dojo_night",
+
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "dojo_night",
+                        "text":
+                            "Riven trainierte, um am Turnier teilnehmen zu können."
+                    }
+                },
+                {
+                    "id": "1_3",
+                    "title": "Der alte Mann",
+                    "enemy": "c_riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "shiro_arena",
+                    "unlocks": [
+                        "shiro"
+                    ],
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "shiro_arena",
+                        "text":
+                            "Der alte Mann bringt Riven alles bei, was er weiß, damit er eines Tages der beste Kämpfer wird."
+                    }
+                },
+                {
+                    "id": "1_4",
+                    "title": "Verzweiflung",
+                    "enemy": "c_riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "shiro_arena",
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "shiro_arena",
+                        "text":
+                            "Riven glaubt, endlich bereit zu sein. Doch der Kampf endet schneller, als er begonnen hat."
+                    }
+                },
+                {
+                    "id": "1_5",
+                    "title": "Die Schwester",
+                    "enemy": "riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "reika_arena",
+                    "unlocks": [
+                        "riven"
+                    ],
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "reika_arena",
+                        "text":
+                            "Riven’s Schwester taucht auf – sie hat genug davon, nur zuzusehen."
+                    }
+                },
+                {
+                    "id": "1_6",
+                    "title": "Der Bruder",
+                    "enemy": "riven",
+                    "waves": 1,
+                    "boss": false,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "rei_arena",
+                    "unlocks": [
+                        "riven"
+                    ],
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "rei_arena",
+                        "text":
+                            "Sein Bruder stellt sich ihm in den Weg – nicht aus Hass, sondern aus Stolz."
+                    }
+                },
+                {
+                    "id": "1_7",
+                    "title": "Der Wendepunkt",
+                    "enemy": [
+                        "riven"
+                    ],
+                    "waves": 4,
+                    "boss": true,
+                    "timeLimit": 100,
+                    "music": "battle",
+                    "arena": "dojo_night",
+                    "rewards": {
+                        "coins": 150,
+                        "crystals": 5,
+                        "shards": 2
+                    },
+                    "introDialog": {
+                        "image": "dojo_night",
+                        "text":
+                            "Doch Riven ahnt nicht, dass das wahre Turnier erst beginnt."
+                    }
+                }
+            ]
+        }
+    ]
+}

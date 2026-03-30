@@ -1,0 +1,14 @@
+[
+    {
+        "key": "riven",
+        "displayImage": "card_riven_base",
+        "name": "Riven",
+        "locked": false
+    },
+    {
+        "key": "shiro",
+        "displayImage": "card_c_riven_base",
+        "name": "Riven",
+        "locked": true
+    }
+]

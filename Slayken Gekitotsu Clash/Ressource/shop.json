@@ -1,0 +1,98 @@
+{
+    "categories": [
+        {
+            "id": "premium_skins",
+            "title": "Premium",
+            "icon": "star.fill",
+            "items": [
+                {
+                    "type": "skin",
+                    "skinId": "riven_skin",
+                    "name": "Kenji Chain",
+                    "price": 0,
+                    "currency": "realMoney",
+                    "preview": "card_riven_base",
+                    "productId": "skin.riven"
+                }
+            ]
+        },
+        {
+            "id": "crystal_packs",
+            "title": "Crystals",
+            "icon": "icon_crystal",
+            "items": [
+                {
+                    "type": "currency",
+                    "name": "30 Crystals",
+                    "amount": 30,
+                    "currency": "crystals",
+                    "preview": "icon_crystal",
+                    "productId": "com.slayken.gekitotsu.clash.crystals.30"
+                },
+                {
+                    "type": "currency",
+                    "name": "60 Crystals",
+                    "amount": 60,
+                    "currency": "crystals",
+                    "preview": "icon_crystal",
+                    "productId": "com.slayken.gekitotsu.clash.crystals.60"
+                },
+                {
+                    "type": "currency",
+                    "name": "90 Crystals",
+                    "amount": 90,
+                    "currency": "crystals",
+                    "preview": "icon_crystal",
+                    "productId": "com.slayken.gekitotsu.clash.crystals.90"
+                }
+            ]
+        },
+        {
+            "id": "backgrounds",
+            "title": "Backgrounds",
+            "icon": "photo.fill",
+            "items": [
+                {
+                    "type": "background",
+                    "backgroundId": "theme_aurora_grid",
+                    "name": "Aurora Grid",
+                    "price": 2400,
+                    "currency": "coins",
+                    "preview": "icon_crystal"
+                },
+                {
+                    "type": "background",
+                    "backgroundId": "theme_lotus_rings",
+                    "name": "Lotus Rings",
+                    "price": 4200,
+                    "currency": "coins",
+                    "preview": "icon_shard"
+                },
+                {
+                    "type": "background",
+                    "backgroundId": "theme_dojo_night",
+                    "name": "Dojo Night",
+                    "price": 320,
+                    "currency": "crystals",
+                    "preview": "dojo_night"
+                },
+                {
+                    "type": "background",
+                    "backgroundId": "theme_solar_halo",
+                    "name": "Solar Halo",
+                    "price": 420,
+                    "currency": "crystals",
+                    "preview": "icon_coin"
+                },
+                {
+                    "type": "background",
+                    "backgroundId": "theme_tournament",
+                    "name": "Tournament Dome",
+                    "price": 260,
+                    "currency": "shards",
+                    "preview": "tournament"
+                }
+            ]
+        }
+    ]
+}

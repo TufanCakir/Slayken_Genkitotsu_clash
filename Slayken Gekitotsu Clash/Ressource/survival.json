@@ -1,0 +1,15 @@
+{
+    "modes": [
+        {
+            "id": "survival_basic",
+            "title": "Endurance",
+            "background": "dojo_night",
+            "music": "battle",
+            "enemyPool": [
+                "riven",
+                "c_riven"
+            ],
+            "timeLimit": 100
+        }
+    ]
+}

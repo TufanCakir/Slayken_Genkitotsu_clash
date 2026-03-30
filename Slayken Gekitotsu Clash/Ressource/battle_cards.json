@@ -1,0 +1,207 @@
+{
+    "defaults": [
+        {
+            "id": "default_striker",
+            "title": "Strike Burst",
+            "subtitle": "Close Combat",
+            "role": "attacker",
+            "rarity": "common",
+            "power": 100,
+            "energyCost": 1,
+            "artworkName": "card_riven_base",
+            "skillText": "Quick strike deals fast frontline damage.",
+            "ultimateText":
+                "Combo Overflow: double-hit rush through the center lane."
+        },
+        {
+            "id": "default_guard",
+            "title": "Barrier Pulse",
+            "subtitle": "Frontline Hold",
+            "role": "guardUnit",
+            "rarity": "rare",
+            "power": 100,
+            "energyCost": 2,
+            "artworkName": "card_riven_base",
+            "skillText": "Barrier stance cuts incoming burst pressure.",
+            "ultimateText":
+                "Pulse Fortress: converts guard into a full team wall."
+        },
+        {
+            "id": "default_boost",
+            "title": "Support Surge",
+            "subtitle": "Ki Relay",
+            "role": "booster",
+            "rarity": "epic",
+            "power": 100,
+            "energyCost": 3,
+            "artworkName": "card_riven_base",
+            "skillText": "Relay surge boosts the next card attack.",
+            "ultimateText":
+                "Ki Relay Storm: floods the board with amplified energy."
+        }
+    ],
+    "characters": [
+        {
+            "key": "riven",
+            "cards": [
+                {
+                    "id": "riven_rush",
+                    "title": "Tiger Rush",
+                    "subtitle": "Dojo Break",
+                    "role": "attacker",
+                    "rarity": "rare",
+                    "power": 100,
+                    "energyCost": 1,
+                    "artworkName": "card_riven_base",
+                    "skillText":
+                        "Tiger Rush tears open the first lane with fast pressure.",
+                    "ultimateText":
+                        "Dojo Cataclysm: chained rush combo shatters enemy defense.",
+                    "transformThreshold": 3,
+                    "transformIntoID": "card_c_riven"
+                },
+                {
+                    "id": "riven_guard",
+                    "title": "Iron Counter",
+                    "subtitle": "Heavy Guard",
+                    "role": "guardUnit",
+                    "rarity": "epic",
+                    "power": 100,
+                    "energyCost": 2,
+                    "artworkName": "card_riven_base",
+                    "skillText":
+                        "Iron Counter punishes heavy attacks with reflected force.",
+                    "ultimateText":
+                        "Steel Mirror: every hit turns into a crushing counter wave."
+                },
+                {
+                    "id": "riven_focus",
+                    "title": "Dragon Focus",
+                    "subtitle": "Spirit Charge",
+                    "role": "booster",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 3,
+                    "artworkName": "card_riven_base",
+                    "skillText":
+                        "Dragon Focus channels spirit charge into every ally.",
+                    "ultimateText":
+                        "Heaven Splitter: total field buff and finishing dragon burst.",
+                    "transformThreshold": 4,
+                    "transformIntoID": "card_c_riven"
+                },
+                {
+                    "id": "c_riveni_rush_awakened",
+                    "title": "Azure Fang",
+                    "subtitle": "Awakened Rush",
+                    "role": "attacker",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 2,
+                    "artworkName": "card_riven_base",
+                    "skillText":
+                        "Azure Fang rips through the lane with awakened combo pressure.",
+                    "ultimateText":
+                        "Skybreaker Blitz: awakened rush detonates through every opening.",
+                    "isTransformVariant": true
+                },
+                {
+                    "id": "c_riven_focus_awakened",
+                    "title": "Dragon Ascendant",
+                    "subtitle": "Awakened Spirit",
+                    "role": "booster",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 4,
+                    "artworkName": "card_riven_base",
+                    "skillText":
+                        "Dragon Ascendant floods the team with awakened ki and boost.",
+                    "ultimateText":
+                        "Celestial Splitter: ascended aura overwhelms the whole board.",
+                    "isTransformVariant": true
+                }
+            ]
+        },
+        {
+            "key": "c_riven",
+            "cards": [
+                {
+                    "id": "c_riven_beam",
+                    "title": "Death Beam",
+                    "subtitle": "Precision Kill",
+                    "role": "attacker",
+                    "rarity": "rare",
+                    "power": 100,
+                    "energyCost": 1,
+                    "artworkName": "card_c_riven_base",
+                    "skillText":
+                        "Death Beam pierces the lane with surgical burst damage.",
+                    "ultimateText":
+                        "Execution Ray: precision fire that deletes weakened targets.",
+                    "transformThreshold": 3,
+                    "transformIntoID": "freeza_beam_awakened"
+                },
+                {
+                    "id": "c_riven_shell",
+                    "title": "Emperor Shield",
+                    "subtitle": "Cold Armor",
+                    "role": "guardUnit",
+                    "rarity": "epic",
+                    "power": 100,
+                    "energyCost": 2,
+                    "artworkName": "card_c_riven_base",
+                    "skillText":
+                        "Emperor Shield creates a cold barrier against assaults.",
+                    "ultimateText":
+                        "Tyrant Guard: freezes momentum and locks the whole front."
+                },
+                {
+                    "id": "c_riven_core",
+                    "title": "Void Tyrant",
+                    "subtitle": "Malice Engine",
+                    "role": "booster",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 3,
+                    "artworkName": "card_c_riven_base",
+                    "skillText":
+                        "Void Tyrant turns malice into total board control.",
+                    "ultimateText":
+                        "Absolute Dominion: overwhelming aura crushes every lane at once.",
+                    "transformThreshold": 4,
+                    "transformIntoID": "freeza_core_awakened"
+                },
+                {
+                    "id": "c_riven_beam_awakened",
+                    "title": "Emperor Ray",
+                    "subtitle": "Awakened Beam",
+                    "role": "attacker",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 2,
+                    "artworkName": "card_c_riven_base",
+                    "skillText":
+                        "Emperor Ray carves through shields with awakened precision fire.",
+                    "ultimateText":
+                        "Final Execution: awakened beam erases weakened targets outright.",
+                    "isTransformVariant": true
+                },
+                {
+                    "id": "c_riven_core_awakened",
+                    "title": "Golden Tyrant",
+                    "subtitle": "Awakened Core",
+                    "role": "booster",
+                    "rarity": "legendary",
+                    "power": 100,
+                    "energyCost": 4,
+                    "artworkName": "card_c_riven_base",
+                    "skillText":
+                        "Golden Tyrant converts domination into brutal teamwide pressure.",
+                    "ultimateText":
+                        "Absolute Ruin: awakened malice crushes the entire grid.",
+                    "isTransformVariant": true
+                }
+            ]
+        }
+    ]
+}

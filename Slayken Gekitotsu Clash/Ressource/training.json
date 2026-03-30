@@ -1,0 +1,20 @@
+{
+    "modes": [
+        {
+            "id": "training_basic",
+            "title": "Basic Training: Riven",
+            "background": "dojo_night",
+            "music": "battle",
+            "enemy": "riven",
+            "timeLimit": 100
+        },
+        {
+            "id": "training_basic_2",
+            "title": "Basic Training: Corrupted Riven",
+            "background": "shiro_arena",
+            "music": "battle",
+            "enemy": "c_riven",
+            "timeLimit": 100
+        }
+    ]
+}
